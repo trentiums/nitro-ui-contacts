@@ -47,7 +47,18 @@ Same fresh app, Release, on an Apple-silicon host. Each contact: name, company, 
 | phone search | 5 / 6 / 5 |
 | email search | 5 / 6 / 5 |
 
-The iOS 10,000-contact run had not finished when this was written.
+The iOS 10,000-contact run was stopped: past about 6,000 contacts each `addContact` took about a second, with the app waiting inside `CNContactStore` and the simulator's `contactsd` at 100% CPU. Reads were then measured at 6,609 contacts:
+
+| iOS simulator | 6,609 |
+| --- | --- |
+| `getAllWithoutPhotos` | 373 / 404 / 414 |
+| `getAll` | 377 / 384 / 384 |
+| `getCount` | 1150 / 1152 / 1152 |
+| name search | 102 / 42 / 41 |
+| phone search | 16 / 11 / 11 |
+| email search | 7 / 7 / 5 |
+
+On iOS `getCount` is slower than fetching every contact. Cause not yet investigated.
 
 | Android emulator | 1,000 | 10,000 |
 | --- | --- | --- |

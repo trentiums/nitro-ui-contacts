@@ -151,6 +151,7 @@ Every rejection is a `ContactsError` with a `code`: `E_PERMISSION_DENIED`, `E_PE
 - Photos cannot be written.
 - `isStarred` is always `false` on iOS.
 - Android `deleteContact` removes every linked source of the contact.
+- On iOS `getCount` is slow on large address books (about 1.2 s for 6,600 contacts on a simulator), slower than `getAllWithoutPhotos`.
 - `getAll` has no pagination yet; see the timings in [TEST_REPORT.md](TEST_REPORT.md).
 
 ## For AI coding agents
