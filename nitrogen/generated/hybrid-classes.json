@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "classes": {
+    "ContactsNative": {
+      "android": {
+        "implementation": {
+          "className": "HybridContactsNative"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridContactsNative"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}

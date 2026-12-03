@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ESNext", "module": "ESNext", "moduleResolution": "Bundler",
+    "strict": true, "noEmit": true, "skipLibCheck": true, "types": ["bun"],
+    "lib": ["ESNext"], "resolvePackageJsonImports": true
+  },
+  "include": ["src", "nitrogen/generated/shared/javascript/*.d.cts"],
+  "exclude": ["example", "node_modules"]
+}

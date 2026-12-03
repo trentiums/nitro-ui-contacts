@@ -1,0 +1,8 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": ["contacts"],
+  "apple": { "moduleName": "NitroContacts" },
+  "android": { "namespace": ["contacts"], "cxxLibName": "NitroContacts" },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm", "example"]
+}

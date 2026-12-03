@@ -1,0 +1,25 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  ts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: latest }
+      - run: bun install --ignore-scripts
+      - run: bun run typecheck
+      - run: bun test
+      - name: Generated bindings are up to date
+        run: bun run specs && git diff --exit-code nitrogen
+  # No iOS job: NitroUI needs Xcode 27, which GitHub's macos-26 image did not offer (2026-12-02).
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: latest }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - run: bun install
+      - run: cd example && bun run android --build-only --abi arm64-v8a
