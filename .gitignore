@@ -1,0 +1,9 @@
+node_modules
+.build
+.swiftpm
+*.tgz
+example/ios/build
+example/android/.gradle
+example/android/build
+example/android/app/build
+example/.nitro
