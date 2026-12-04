@@ -1,4 +1,4 @@
-# nitro-ui-contacts 0.1.0 (draft)
+# nitro-ui-contacts 0.1.0
 
 First release: contacts for standalone NitroUI on iOS and Android.
 

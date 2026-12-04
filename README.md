@@ -24,8 +24,6 @@ NitroUI 0.2.x, iOS 16+, Android 8.0+ (API 26). See [COMPATIBILITY.md](COMPATIBIL
 
 ## Installation
 
-> Not on npm yet. Until 0.1.0 is published, install a tarball made with `npm pack` from this repository.
-
 ```sh
 bun add nitro-ui-contacts
 bun run nitro-ui prepare

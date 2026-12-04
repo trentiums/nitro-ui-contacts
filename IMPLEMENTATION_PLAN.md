@@ -8,7 +8,7 @@
 
 ## Milestones
 1. [x] Research, GitHub repository
-2. [ ] npm name placeholder and 0.1.0 publish (needs `npm login`)
+2. [x] 0.1.0 published to npm
 3. [x] Scaffold and Nitro bindings
 4. [x] iOS implementation
 5. [x] Android implementation
