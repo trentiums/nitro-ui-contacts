@@ -2,6 +2,8 @@
 
 Privacy-first native contacts and contact picker for [NitroUI](https://nitro-ui.com) on iOS and Android, with an API close to [react-native-contacts](https://github.com/morenoh149/react-native-contacts). No React Native or Expo runtime.
 
+**[Read the documentation →](https://trentiums.github.io/nitro-ui-contacts/)**
+
 | iOS | Android |
 | :---: | :---: |
 | <img src="https://raw.githubusercontent.com/trentiums/nitro-ui-contacts/main/docs/demo-ios.gif" width="280" alt="Example app on an iOS simulator"> | <img src="https://raw.githubusercontent.com/trentiums/nitro-ui-contacts/main/docs/demo-android.gif" width="280" alt="Example app on an Android emulator"> |

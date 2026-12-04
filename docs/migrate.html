@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Migrating · nitro-ui-contacts</title>
+<meta name="description" content="Method names and the contact shape carry over. A few things change.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="24" height="24">nitro-ui-contacts</a>
+<button type="button" id="open-search">Search <kbd>/</kbd></button>
+<button type="button" id="theme">Theme</button>
+<a href="https://www.npmjs.com/package/nitro-ui-contacts">npm</a>
+<a href="https://github.com/trentiums/nitro-ui-contacts">GitHub</a>
+</header>
+<div class="shell">
+<nav id="nav" aria-label="Documentation"><p>Begin</p><ul><li><a href="index.html">Overview</a></li><li><a href="start.html">Getting started</a></li><li><a href="configure.html">Configuration</a></li></ul><p>Understand</p><ul><li><a href="access.html">Access and errors</a></li><li><a href="platforms.html">Platform notes</a></li></ul><p>Reference</p><ul><li><a href="api.html">API</a></li></ul><p>Build</p><ul><li><a href="recipes.html">Recipes</a></li><li><a href="migrate.html" aria-current="page">Migrating</a></li><li><a href="agents.html">AI agents</a></li></ul><ul class="ext"><li><a href="https://github.com/trentiums/nitro-ui-contacts">GitHub</a></li><li><a href="https://www.npmjs.com/package/nitro-ui-contacts">npm</a></li></ul></nav>
+<main id="main">
+<div class="opener"><h1>Migrating from react-native-contacts</h1><p>Method names and the contact shape carry over. A few things change.</p></div>
+<article>
+
+<h2 id="the-import"><a href="#the-import">The import</a></h2><figure class="code"><figcaption>Before<button type="button" class="copy">Copy</button></figcaption><pre><code>import Contacts from 'react-native-contacts'</code></pre></figure><figure class="code"><figcaption>After<button type="button" class="copy">Copy</button></figcaption><pre><code>import Contacts from 'nitro-ui-contacts'</code></pre></figure>
+<h2 id="changed"><a href="#changed">Changed</a></h2>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Now</th></tr></thead><tbody><tr><td><code>checkPermission</code>, <code>requestPermission</code></td><td>Removed. Use a permissions library.</td></tr><tr><td><code>updateContact</code></td><td>Resolves the saved contact.</td></tr><tr><td><code>openContactForm</code></td><td>Resolves <code>{ status, recordID? }</code>.</td></tr><tr><td><code>getPhotoForId</code></td><td>Resolves <code>null</code> when there is no photo.</td></tr><tr><td><code>pickContact</code></td><td>New.</td></tr></tbody></table></div>
+<h2 id="not-supported-yet"><a href="#not-supported-yet">Not supported yet</a></h2><p>View or edit an existing contact, <code>writePhotoToPath</code>, groups, notes, instant-message addresses and writing photos. See <a href="https://github.com/trentiums/nitro-ui-contacts/blob/main/COMPATIBILITY.md">compatibility</a>.</p>
+<div class="steps"><a class="prev" href="recipes.html"><small>Previous</small>Recipes</a><a class="next" href="agents.html"><small>Next</small>AI agents</a></div>
+</article>
+<footer>MIT licensed. Portions adapted from <a href="https://github.com/morenoh149/react-native-contacts">react-native-contacts</a>.</footer>
+</main>
+<aside aria-label="On this page"><p>On this page</p><ul><li><a href="#the-import">The import</a></li><li><a href="#changed">Changed</a></li><li><a href="#not-supported-yet">Not supported yet</a></li></ul></aside>
+</div>
+<dialog id="search" aria-label="Search the documentation"><input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><ul id="hits"></ul></dialog>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

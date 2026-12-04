@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Configuration · nitro-ui-contacts</title>
+<meta name="description" content="Tick what your app does and copy exactly what it needs.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="24" height="24">nitro-ui-contacts</a>
+<button type="button" id="open-search">Search <kbd>/</kbd></button>
+<button type="button" id="theme">Theme</button>
+<a href="https://www.npmjs.com/package/nitro-ui-contacts">npm</a>
+<a href="https://github.com/trentiums/nitro-ui-contacts">GitHub</a>
+</header>
+<div class="shell">
+<nav id="nav" aria-label="Documentation"><p>Begin</p><ul><li><a href="index.html">Overview</a></li><li><a href="start.html">Getting started</a></li><li><a href="configure.html" aria-current="page">Configuration</a></li></ul><p>Understand</p><ul><li><a href="access.html">Access and errors</a></li><li><a href="platforms.html">Platform notes</a></li></ul><p>Reference</p><ul><li><a href="api.html">API</a></li></ul><p>Build</p><ul><li><a href="recipes.html">Recipes</a></li><li><a href="migrate.html">Migrating</a></li><li><a href="agents.html">AI agents</a></li></ul><ul class="ext"><li><a href="https://github.com/trentiums/nitro-ui-contacts">GitHub</a></li><li><a href="https://www.npmjs.com/package/nitro-ui-contacts">npm</a></li></ul></nav>
+<main id="main">
+<div class="opener"><h1>Setup builder</h1><p>Tick what your app does and copy exactly what it needs.</p></div>
+<article>
+
+<h2 id="what-does-your-app-do"><a href="#what-does-your-app-do">What does your app do?</a></h2>
+<fieldset class="picks" id="workflows"><legend>Workflows</legend>
+<label><input type="checkbox" value="picker" checked>Pick a contact</label>
+<label><input type="checkbox" value="read">Read and search</label>
+<label><input type="checkbox" value="write">Add, update, delete</label>
+<label><input type="checkbox" value="form">New-contact screen</label></fieldset>
+<figure class="code"><figcaption>ios Info.plist<button type="button" class="copy">Copy</button></figcaption><pre><code id="out-plist"></code></pre></figure>
+<figure class="code"><figcaption>AndroidManifest.xml<button type="button" class="copy">Copy</button></figcaption><pre><code id="out-manifest"></code></pre></figure>
+<p>The library never edits these files and never asks for access. Stores review broad contacts access, so prefer the picker where it is enough.</p>
+<div class="steps"><a class="prev" href="start.html"><small>Previous</small>Getting started</a><a class="next" href="access.html"><small>Next</small>Access and errors</a></div>
+</article>
+<footer>MIT licensed. Portions adapted from <a href="https://github.com/morenoh149/react-native-contacts">react-native-contacts</a>.</footer>
+</main>
+<aside aria-label="On this page"><p>On this page</p><ul><li><a href="#what-does-your-app-do">What does your app do?</a></li></ul></aside>
+</div>
+<dialog id="search" aria-label="Search the documentation"><input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><ul id="hits"></ul></dialog>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

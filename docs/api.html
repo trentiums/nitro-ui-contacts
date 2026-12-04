@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API · nitro-ui-contacts</title>
+<meta name="description" content="All functions return promises. Use the default Contacts export or import them by name.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="24" height="24">nitro-ui-contacts</a>
+<button type="button" id="open-search">Search <kbd>/</kbd></button>
+<button type="button" id="theme">Theme</button>
+<a href="https://www.npmjs.com/package/nitro-ui-contacts">npm</a>
+<a href="https://github.com/trentiums/nitro-ui-contacts">GitHub</a>
+</header>
+<div class="shell">
+<nav id="nav" aria-label="Documentation"><p>Begin</p><ul><li><a href="index.html">Overview</a></li><li><a href="start.html">Getting started</a></li><li><a href="configure.html">Configuration</a></li></ul><p>Understand</p><ul><li><a href="access.html">Access and errors</a></li><li><a href="platforms.html">Platform notes</a></li></ul><p>Reference</p><ul><li><a href="api.html" aria-current="page">API</a></li></ul><p>Build</p><ul><li><a href="recipes.html">Recipes</a></li><li><a href="migrate.html">Migrating</a></li><li><a href="agents.html">AI agents</a></li></ul><ul class="ext"><li><a href="https://github.com/trentiums/nitro-ui-contacts">GitHub</a></li><li><a href="https://www.npmjs.com/package/nitro-ui-contacts">npm</a></li></ul></nav>
+<main id="main">
+<div class="opener"><h1>API reference</h1><p>All functions return promises. Use the default Contacts export or import them by name.</p></div>
+<article>
+<h2 id="pickContact"><a href="#pickContact">pickContact</a></h2><p class="sig"><code>pickContact({ fields? }): Promise&lt;Contact | null&gt;</code></p><p>System picker. <code>fields</code> is any of <code>phone</code>, <code>email</code>, <code>address</code>; default <code>phone</code>. The result carries the name and those lists only.</p><figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>const picked = await Contacts.pickContact({ fields: ['phone', 'email'] })</code></pre></figure><h2 id="getAll"><a href="#getAll">getAll</a></h2><p class="sig"><code>getAll() / getAllWithoutPhotos(): Promise&lt;Contact[]&gt;</code></p><p><code>getAll</code> also writes thumbnails to the app cache. Prefer the other for lists.</p><figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>const contacts = await Contacts.getAllWithoutPhotos()</code></pre></figure><h2 id="getCount"><a href="#getCount">getCount</a></h2><p class="sig"><code>getCount(): Promise&lt;number&gt;</code></p><p>Number of contacts your app can see.</p><figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>const count = await Contacts.getCount()</code></pre></figure><h2 id="getContactById"><a href="#getContactById">getContactById</a></h2><p class="sig"><code>getContactById(id): Promise&lt;Contact | null&gt;</code></p><p><code>null</code> when there is none.</p><figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>const contact = await Contacts.getContactById(recordID)</code></pre></figure><h2 id="search"><a href="#search">Search</a></h2><p class="sig"><code>getContactsMatchingString / ByPhoneNumber / ByEmailAddress(text): Promise&lt;Contact[]&gt;</code></p><p>Native search. On iOS the string search matches names only.</p><figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>await Contacts.getContactsMatchingString('Ada')
+await Contacts.getContactsByPhoneNumber('+44 20 7946 0018')
+await Contacts.getContactsByEmailAddress('ada@example.com')</code></pre></figure><h2 id="getPhotoForId"><a href="#getPhotoForId">getPhotoForId</a></h2><p class="sig"><code>getPhotoForId(id): Promise&lt;string | null&gt;</code></p><p>A <code>file://</code> URI in the app cache.</p><figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>const uri = await Contacts.getPhotoForId(recordID)</code></pre></figure><h2 id="addContact"><a href="#addContact">addContact</a></h2><p class="sig"><code>addContact(contact): Promise&lt;Contact&gt;</code></p><p>Saves and returns the new contact.</p><figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>const created = await Contacts.addContact({
+  givenName: 'Ada',
+  familyName: 'Lovelace',
+  phoneNumbers: [{ label: 'mobile', number: '+44 20 7946 0018' }],
+})</code></pre></figure><h2 id="updateContact"><a href="#updateContact">updateContact</a></h2><p class="sig"><code>updateContact({ recordID, ... }): Promise&lt;Contact&gt;</code></p><p>Omitted fields stay as they are. A list you pass replaces that list.</p><figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>await Contacts.updateContact({ recordID, jobTitle: 'Engineer' })</code></pre></figure><h2 id="deleteContact"><a href="#deleteContact">deleteContact</a></h2><p class="sig"><code>deleteContact({ recordID }): Promise&lt;void&gt;</code></p><p>On Android this removes every linked source of the contact.</p><figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>await Contacts.deleteContact({ recordID })</code></pre></figure><h2 id="openContactForm"><a href="#openContactForm">openContactForm</a></h2><p class="sig"><code>openContactForm(contact?): Promise&lt;{ status, recordID? }&gt;</code></p><p><code>status</code> is <code>saved</code>, <code>cancelled</code> or <code>unknown</code>. Android never reports <code>cancelled</code>.</p><figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>const { status } = await Contacts.openContactForm({ givenName: 'Ada' })</code></pre></figure><h2 id="contact"><a href="#contact">Contact</a></h2><div class="scroll"><table><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td><code>recordID</code>, <code>displayName</code></td><td>string</td></tr><tr><td>prefix, givenName, middleName, familyName, suffix</td><td>string</td></tr><tr><td>company, department, jobTitle</td><td>string</td></tr><tr><td><code>phoneNumbers</code></td><td><code>{ label, number }[]</code></td></tr><tr><td><code>emailAddresses</code></td><td><code>{ label, email }[]</code></td></tr><tr><td><code>postalAddresses</code></td><td>label, street, city, state, postCode, country and more</td></tr><tr><td><code>urlAddresses</code></td><td><code>{ label, url }[]</code></td></tr><tr><td><code>birthday</code></td><td><code>{ day, month, year? }</code>, optional</td></tr><tr><td><code>hasThumbnail</code>, <code>thumbnailPath</code></td><td>boolean, string</td></tr><tr><td><code>isStarred</code></td><td>boolean, Android only</td></tr></tbody></table></div>
+<div class="steps"><a class="prev" href="platforms.html"><small>Previous</small>Platform notes</a><a class="next" href="recipes.html"><small>Next</small>Recipes</a></div>
+</article>
+<footer>MIT licensed. Portions adapted from <a href="https://github.com/morenoh149/react-native-contacts">react-native-contacts</a>.</footer>
+</main>
+<aside aria-label="On this page"><p>On this page</p><ul><li><a href="#pickContact">pickContact</a></li><li><a href="#getAll">getAll</a></li><li><a href="#getCount">getCount</a></li><li><a href="#getContactById">getContactById</a></li><li><a href="#search">Search</a></li><li><a href="#getPhotoForId">getPhotoForId</a></li><li><a href="#addContact">addContact</a></li><li><a href="#updateContact">updateContact</a></li><li><a href="#deleteContact">deleteContact</a></li><li><a href="#openContactForm">openContactForm</a></li><li><a href="#contact">Contact</a></li></ul></aside>
+</div>
+<dialog id="search" aria-label="Search the documentation"><input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><ul id="hits"></ul></dialog>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

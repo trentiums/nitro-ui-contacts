@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recipes · nitro-ui-contacts</title>
+<meta name="description" content="Patterns for common screens.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="24" height="24">nitro-ui-contacts</a>
+<button type="button" id="open-search">Search <kbd>/</kbd></button>
+<button type="button" id="theme">Theme</button>
+<a href="https://www.npmjs.com/package/nitro-ui-contacts">npm</a>
+<a href="https://github.com/trentiums/nitro-ui-contacts">GitHub</a>
+</header>
+<div class="shell">
+<nav id="nav" aria-label="Documentation"><p>Begin</p><ul><li><a href="index.html">Overview</a></li><li><a href="start.html">Getting started</a></li><li><a href="configure.html">Configuration</a></li></ul><p>Understand</p><ul><li><a href="access.html">Access and errors</a></li><li><a href="platforms.html">Platform notes</a></li></ul><p>Reference</p><ul><li><a href="api.html">API</a></li></ul><p>Build</p><ul><li><a href="recipes.html" aria-current="page">Recipes</a></li><li><a href="migrate.html">Migrating</a></li><li><a href="agents.html">AI agents</a></li></ul><ul class="ext"><li><a href="https://github.com/trentiums/nitro-ui-contacts">GitHub</a></li><li><a href="https://www.npmjs.com/package/nitro-ui-contacts">npm</a></li></ul></nav>
+<main id="main">
+<div class="opener"><h1>Recipes</h1><p>Patterns for common screens.</p></div>
+<article>
+
+<h2 id="invite-a-friend"><a href="#invite-a-friend">Invite a friend</a></h2><p>No permission and nothing stored.</p>
+<figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>const friend = await Contacts.pickContact({ fields: ['email'] })
+if (friend) invite(friend.emailAddresses[0]?.email)</code></pre></figure>
+<h2 id="save-a-business-card"><a href="#save-a-business-card">Save a business card</a></h2><p>Let the user review and save in the system screen.</p>
+<figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>await Contacts.openContactForm({
+  givenName: 'Ada',
+  company: 'Analytical Engines',
+  emailAddresses: [{ label: 'work', email: 'ada@example.com' }],
+})</code></pre></figure>
+<h2 id="add-a-phone-number-without-losing-the-others"><a href="#add-a-phone-number-without-losing-the-others">Add a phone number without losing the others</a></h2>
+<figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>const contact = await Contacts.getContactById(id)
+if (contact) await Contacts.updateContact({
+  recordID: id,
+  phoneNumbers: [...contact.phoneNumbers, { label: 'work', number: '+1 202 555 0143' }],
+})</code></pre></figure>
+<h2 id="fall-back-to-the-picker"><a href="#fall-back-to-the-picker">Fall back to the picker</a></h2>
+<figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>async function chooseFrom() {
+  try { return await Contacts.getAllWithoutPhotos() }
+  catch (error) {
+    if (!(error instanceof ContactsError) || error.code !== 'E_PERMISSION_DENIED') throw error
+    const one = await Contacts.pickContact()
+    return one ? [one] : []
+  }
+}</code></pre></figure>
+<div class="steps"><a class="prev" href="api.html"><small>Previous</small>API</a><a class="next" href="migrate.html"><small>Next</small>Migrating</a></div>
+</article>
+<footer>MIT licensed. Portions adapted from <a href="https://github.com/morenoh149/react-native-contacts">react-native-contacts</a>.</footer>
+</main>
+<aside aria-label="On this page"><p>On this page</p><ul><li><a href="#invite-a-friend">Invite a friend</a></li><li><a href="#save-a-business-card">Save a business card</a></li><li><a href="#add-a-phone-number-without-losing-the-others">Add a phone number without losing the others</a></li><li><a href="#fall-back-to-the-picker">Fall back to the picker</a></li></ul></aside>
+</div>
+<dialog id="search" aria-label="Search the documentation"><input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><ul id="hits"></ul></dialog>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

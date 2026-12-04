@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Access and errors · nitro-ui-contacts</title>
+<meta name="description" content="What each kind of call needs, and what to do when it rejects.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="24" height="24">nitro-ui-contacts</a>
+<button type="button" id="open-search">Search <kbd>/</kbd></button>
+<button type="button" id="theme">Theme</button>
+<a href="https://www.npmjs.com/package/nitro-ui-contacts">npm</a>
+<a href="https://github.com/trentiums/nitro-ui-contacts">GitHub</a>
+</header>
+<div class="shell">
+<nav id="nav" aria-label="Documentation"><p>Begin</p><ul><li><a href="index.html">Overview</a></li><li><a href="start.html">Getting started</a></li><li><a href="configure.html">Configuration</a></li></ul><p>Understand</p><ul><li><a href="access.html" aria-current="page">Access and errors</a></li><li><a href="platforms.html">Platform notes</a></li></ul><p>Reference</p><ul><li><a href="api.html">API</a></li></ul><p>Build</p><ul><li><a href="recipes.html">Recipes</a></li><li><a href="migrate.html">Migrating</a></li><li><a href="agents.html">AI agents</a></li></ul><ul class="ext"><li><a href="https://github.com/trentiums/nitro-ui-contacts">GitHub</a></li><li><a href="https://www.npmjs.com/package/nitro-ui-contacts">npm</a></li></ul></nav>
+<main id="main">
+<div class="opener"><h1>Access and errors</h1><p>What each kind of call needs, and what to do when it rejects.</p></div>
+<article>
+
+<h2 id="access-needed"><a href="#access-needed">Access needed</a></h2>
+<div class="scroll"><table><thead><tr><th>Calls</th><th>iOS</th><th>Android</th></tr></thead><tbody><tr><td><code>pickContact</code></td><td>none</td><td>none</td></tr><tr><td>Read, count, search, photo</td><td>full or limited access</td><td><code>READ_CONTACTS</code></td></tr><tr><td>Add, update, delete</td><td>full or limited access</td><td><code>READ_CONTACTS</code> and <code>WRITE_CONTACTS</code></td></tr><tr><td><code>openContactForm</code></td><td>usage description</td><td>none</td></tr></tbody></table></div>
+<p class="note">Below Android 17 without <code>READ_CONTACTS</code>, the picker returns one field. Asking for more rejects with <code>E_UNSUPPORTED</code>.</p>
+<h2 id="explorer"><a href="#explorer">Explorer</a></h2>
+<div class="explorer"><div role="tablist" aria-label="Error code"><button type="button" role="tab" id="tab-E_PERMISSION_DENIED" aria-controls="panel-E_PERMISSION_DENIED" aria-selected="true" class="chip blocked"><i></i>E_PERMISSION_DENIED</button><button type="button" role="tab" id="tab-E_PERMISSION_RESTRICTED" aria-controls="panel-E_PERMISSION_RESTRICTED" aria-selected="false" class="chip blocked"><i></i>E_PERMISSION_RESTRICTED</button><button type="button" role="tab" id="tab-E_UNSUPPORTED" aria-controls="panel-E_UNSUPPORTED" aria-selected="false" class="chip unavailable"><i></i>E_UNSUPPORTED</button><button type="button" role="tab" id="tab-E_NOT_FOUND" aria-controls="panel-E_NOT_FOUND" aria-selected="false" class="chip denied"><i></i>E_NOT_FOUND</button><button type="button" role="tab" id="tab-E_READ_ONLY" aria-controls="panel-E_READ_ONLY" aria-selected="false" class="chip unavailable"><i></i>E_READ_ONLY</button><button type="button" role="tab" id="tab-E_INVALID_INPUT" aria-controls="panel-E_INVALID_INPUT" aria-selected="false" class="chip limited"><i></i>E_INVALID_INPUT</button><button type="button" role="tab" id="tab-E_NO_ACTIVITY" aria-controls="panel-E_NO_ACTIVITY" aria-selected="false" class="chip denied"><i></i>E_NO_ACTIVITY</button><button type="button" role="tab" id="tab-E_BUSY" aria-controls="panel-E_BUSY" aria-selected="false" class="chip limited"><i></i>E_BUSY</button><button type="button" role="tab" id="tab-E_NATIVE" aria-controls="panel-E_NATIVE" aria-selected="false" class="chip blocked"><i></i>E_NATIVE</button></div>
+<div role="tabpanel" id="panel-E_PERMISSION_DENIED" aria-labelledby="tab-E_PERMISSION_DENIED"><p><strong>Means</strong> Access was never requested, was denied, or was revoked.</p><p><strong>Do</strong> Ask for access, or fall back to the picker.</p></div><div role="tabpanel" id="panel-E_PERMISSION_RESTRICTED" aria-labelledby="tab-E_PERMISSION_RESTRICTED" hidden><p><strong>Means</strong> iOS restricts contacts on this device.</p><p><strong>Do</strong> Offer the picker or hide the feature.</p></div><div role="tabpanel" id="panel-E_UNSUPPORTED" aria-labelledby="tab-E_UNSUPPORTED" hidden><p><strong>Means</strong> This OS or setup cannot do what was asked.</p><p><strong>Do</strong> Ask for fewer picker fields, or add the usage description.</p></div><div role="tabpanel" id="panel-E_NOT_FOUND" aria-labelledby="tab-E_NOT_FOUND" hidden><p><strong>Means</strong> No contact has this <code>recordID</code>.</p><p><strong>Do</strong> Reload your list.</p></div><div role="tabpanel" id="panel-E_READ_ONLY" aria-labelledby="tab-E_READ_ONLY" hidden><p><strong>Means</strong> The contact or its account does not accept writes.</p><p><strong>Do</strong> Show it without edit or delete.</p></div><div role="tabpanel" id="panel-E_INVALID_INPUT" aria-labelledby="tab-E_INVALID_INPUT" hidden><p><strong>Means</strong> An argument is missing, too long or malformed.</p><p><strong>Do</strong> Fix the call.</p></div><div role="tabpanel" id="panel-E_NO_ACTIVITY" aria-labelledby="tab-E_NO_ACTIVITY" hidden><p><strong>Means</strong> There is no screen to present from.</p><p><strong>Do</strong> Call again while your app is in the foreground.</p></div><div role="tabpanel" id="panel-E_BUSY" aria-labelledby="tab-E_BUSY" hidden><p><strong>Means</strong> A contact screen is already open.</p><p><strong>Do</strong> Ignore the second tap.</p></div><div role="tabpanel" id="panel-E_NATIVE" aria-labelledby="tab-E_NATIVE" hidden><p><strong>Means</strong> The platform failed.</p><p><strong>Do</strong> Log the code, not contact data, and let the user retry.</p></div></div>
+<h2 id="handle-them"><a href="#handle-them">Handle them</a></h2>
+<figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>try {
+  return await Contacts.getAllWithoutPhotos()
+} catch (error) {
+  if (error instanceof ContactsError &amp;&amp; error.code === 'E_PERMISSION_DENIED') return showAccessPrompt()
+  throw error
+}</code></pre></figure>
+<div class="steps"><a class="prev" href="configure.html"><small>Previous</small>Configuration</a><a class="next" href="platforms.html"><small>Next</small>Platform notes</a></div>
+</article>
+<footer>MIT licensed. Portions adapted from <a href="https://github.com/morenoh149/react-native-contacts">react-native-contacts</a>.</footer>
+</main>
+<aside aria-label="On this page"><p>On this page</p><ul><li><a href="#access-needed">Access needed</a></li><li><a href="#explorer">Explorer</a></li><li><a href="#handle-them">Handle them</a></li></ul></aside>
+</div>
+<dialog id="search" aria-label="Search the documentation"><input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><ul id="hits"></ul></dialog>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

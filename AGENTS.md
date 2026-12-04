@@ -12,3 +12,4 @@
 - Update `skills/nitro-ui-contacts/SKILL.md` with any public API or setup change.
 
 Check before a PR: `bun run typecheck && bun test`, then the "Run checks" button in `example/` on both platforms.
+- Documentation site: edit `site/`, run `bun site/build.mjs`, commit `docs/`.

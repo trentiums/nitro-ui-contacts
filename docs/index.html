@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nitro-ui-contacts</title>
+<meta name="description" content="A system contact picker and native contacts for iOS and Android, with an API close to react-native-contacts. No React Native or Expo runtime.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="24" height="24">nitro-ui-contacts</a>
+<button type="button" id="open-search">Search <kbd>/</kbd></button>
+<button type="button" id="theme">Theme</button>
+<a href="https://www.npmjs.com/package/nitro-ui-contacts">npm</a>
+<a href="https://github.com/trentiums/nitro-ui-contacts">GitHub</a>
+</header>
+<div class="shell">
+<nav id="nav" aria-label="Documentation"><p>Begin</p><ul><li><a href="index.html" aria-current="page">Overview</a></li><li><a href="start.html">Getting started</a></li><li><a href="configure.html">Configuration</a></li></ul><p>Understand</p><ul><li><a href="access.html">Access and errors</a></li><li><a href="platforms.html">Platform notes</a></li></ul><p>Reference</p><ul><li><a href="api.html">API</a></li></ul><p>Build</p><ul><li><a href="recipes.html">Recipes</a></li><li><a href="migrate.html">Migrating</a></li><li><a href="agents.html">AI agents</a></li></ul><ul class="ext"><li><a href="https://github.com/trentiums/nitro-ui-contacts">GitHub</a></li><li><a href="https://www.npmjs.com/package/nitro-ui-contacts">npm</a></li></ul></nav>
+<main id="main">
+<div class="opener"><h1>Contacts for NitroUI</h1><p>A system contact picker and native contacts for iOS and Android, with an API close to react-native-contacts. No React Native or Expo runtime.</p></div>
+<article>
+
+<p class="actions"><a class="button" href="start.html">Get started</a><a class="button ghost" href="api.html">Read the API</a></p>
+<figure class="code"><figcaption>Terminal<button type="button" class="copy">Copy</button></figcaption><pre><code>bun add nitro-ui-contacts
+bun run nitro-ui prepare</code></pre></figure>
+<h2 id="see-it-run"><a href="#see-it-run">See it run</a></h2>
+<div class="phones">
+<figure><img src="demo-ios.gif" width="360" height="783" alt="Example app picking and editing synthetic contacts on an iOS simulator"><figcaption>iOS simulator</figcaption></figure>
+<figure><img src="demo-android.gif" width="360" height="800" alt="Example app picking and editing synthetic contacts on an Android emulator"><figcaption>Android 17 emulator</figcaption></figure>
+</div>
+<h2 id="pick-one-person-ask-for-nothing"><a href="#pick-one-person-ask-for-nothing">Pick one person, ask for nothing</a></h2>
+<p>The system picker returns only what the user chose, with no contacts permission.</p>
+<figure class="code"><figcaption>TypeScript<button type="button" class="copy">Copy</button></figcaption><pre><code>import Contacts from 'nitro-ui-contacts'
+
+const picked = await Contacts.pickContact() // null when cancelled</code></pre></figure>
+<h2 id="what-you-get"><a href="#what-you-get">What you get</a></h2>
+<ul>
+<li>The library never prompts and adds no manifest permissions.</li>
+<li>Read, count, search and photos; add, partial update and delete.</li>
+<li>The system “new contact” screen, prefilled.</li>
+<li>Typed errors. A missing permission is never an empty list.</li>
+<li>No networking, analytics or logging of contact data.</li>
+</ul>
+<p class="note">This is an early release (0.1.0) for NitroUI 0.2.x, which is built on an alpha of Nitro. <a href="platforms.html#tested">See what has been tested</a>.</p>
+<div class="steps"><span></span><a class="next" href="start.html"><small>Next</small>Getting started</a></div>
+</article>
+<footer>MIT licensed. Portions adapted from <a href="https://github.com/morenoh149/react-native-contacts">react-native-contacts</a>.</footer>
+</main>
+<aside aria-label="On this page"><p>On this page</p><ul><li><a href="#see-it-run">See it run</a></li><li><a href="#pick-one-person-ask-for-nothing">Pick one person, ask for nothing</a></li><li><a href="#what-you-get">What you get</a></li></ul></aside>
+</div>
+<dialog id="search" aria-label="Search the documentation"><input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><ul id="hits"></ul></dialog>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

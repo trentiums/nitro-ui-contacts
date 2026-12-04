@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Platform notes · nitro-ui-contacts</title>
+<meta name="description" content="Where iOS and Android behave differently, and what has been run.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="24" height="24">nitro-ui-contacts</a>
+<button type="button" id="open-search">Search <kbd>/</kbd></button>
+<button type="button" id="theme">Theme</button>
+<a href="https://www.npmjs.com/package/nitro-ui-contacts">npm</a>
+<a href="https://github.com/trentiums/nitro-ui-contacts">GitHub</a>
+</header>
+<div class="shell">
+<nav id="nav" aria-label="Documentation"><p>Begin</p><ul><li><a href="index.html">Overview</a></li><li><a href="start.html">Getting started</a></li><li><a href="configure.html">Configuration</a></li></ul><p>Understand</p><ul><li><a href="access.html">Access and errors</a></li><li><a href="platforms.html" aria-current="page">Platform notes</a></li></ul><p>Reference</p><ul><li><a href="api.html">API</a></li></ul><p>Build</p><ul><li><a href="recipes.html">Recipes</a></li><li><a href="migrate.html">Migrating</a></li><li><a href="agents.html">AI agents</a></li></ul><ul class="ext"><li><a href="https://github.com/trentiums/nitro-ui-contacts">GitHub</a></li><li><a href="https://www.npmjs.com/package/nitro-ui-contacts">npm</a></li></ul></nav>
+<main id="main">
+<div class="opener"><h1>Platform notes</h1><p>Where iOS and Android behave differently, and what has been run.</p></div>
+<article>
+
+<h2 id="ios"><a href="#ios">iOS</a></h2><ul>
+<li>With limited access (iOS 18+), reads return only the shared contacts.</li>
+<li>One <code>recordID</code> can combine several accounts.</li>
+<li>Name search does not match company.</li>
+<li><code>getCount</code> is slow on large address books: about 1.2 s for 6,600 contacts on a simulator.</li>
+<li>Contact notes are not supported.</li></ul>
+<h2 id="android"><a href="#android">Android</a></h2><ul>
+<li>Android 17+ uses the system contacts picker.</li>
+<li><code>openContactForm</code> never reports <code>cancelled</code>.</li>
+<li>Delete refuses if any linked source is read-only.</li>
+<li>New contacts are saved with no account.</li></ul>
+<h2 id="tested"><a href="#tested">What has been tested</a></h2>
+<div class="scroll"><table><thead><tr><th>Area</th><th>iOS 26.5 simulator</th><th>Android 17 emulator</th></tr></thead><tbody><tr><td>Picker without permission, cancel</td><td>Run</td><td>Run</td></tr><tr><td>Read, search, add, update, delete</td><td>Run</td><td>Run</td></tr><tr><td>New-contact screen, save</td><td>Run</td><td>Run</td></tr><tr><td>Limited access</td><td>Not run</td><td>n/a</td></tr><tr><td>Picker below Android 17</td><td>n/a</td><td>Not run</td></tr><tr><td>Read-only contacts, photos with an image</td><td>Not run</td><td>Not run</td></tr><tr><td>Physical devices</td><td>Not run</td><td>Not run</td></tr></tbody></table></div>
+<p>The <a href="https://github.com/trentiums/nitro-ui-contacts/blob/main/TEST_REPORT.md">test report</a> lists each scenario and timing.</p>
+<div class="steps"><a class="prev" href="access.html"><small>Previous</small>Access and errors</a><a class="next" href="api.html"><small>Next</small>API</a></div>
+</article>
+<footer>MIT licensed. Portions adapted from <a href="https://github.com/morenoh149/react-native-contacts">react-native-contacts</a>.</footer>
+</main>
+<aside aria-label="On this page"><p>On this page</p><ul><li><a href="#ios">iOS</a></li><li><a href="#android">Android</a></li><li><a href="#tested">What has been tested</a></li></ul></aside>
+</div>
+<dialog id="search" aria-label="Search the documentation"><input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><ul id="hits"></ul></dialog>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
